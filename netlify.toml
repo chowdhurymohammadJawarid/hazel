@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+
+# Hide server code from visitors
+[[redirects]]
+  from = "/api/chat.js"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 200
+  force = true
