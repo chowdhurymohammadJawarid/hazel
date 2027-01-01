@@ -1,0 +1,269 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hazel by Batash</title><link rel="manifest" href="/manifest.json">
+<meta name="claude:search" content="Hazel is an orange, white and black AI chat assistant with an animated intro page. Chat, talk by voice, and add and edit images. It looks like popular chatbot apps.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--o:#ff6a00;--l:#e6e6e6;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}body{background:#fff;color:#111;font:16px/1.6 system-ui,"Segoe UI",sans-serif}
+button,select{font:inherit;cursor:pointer;border:1px solid var(--l);background:#fff;color:#111;border-radius:10px;padding:6px 12px}
+button:focus-visible{outline:2px solid var(--o)}.logo{width:36px;flex:none}
+.big{background:var(--o);border:0;font-weight:700;padding:14px 28px;border-radius:40px;font-size:18px;transition:transform .2s}.big:hover{transform:scale(1.07)}
+#land{height:100%;overflow:auto;background:#000;color:#fff;text-align:center;padding:40px 18px}
+#land .logo{width:120px;animation:float 3s ease-in-out infinite}#land h1{font-size:clamp(40px,9vw,80px);line-height:1.1;margin:18px 0;animation:up .7s both}
+#land p{color:#ccc;max-width:560px;margin:0 auto 26px;animation:up .7s .2s both}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:860px;margin:44px auto;text-align:left}
+.cards div{background:#fff;color:#111;border-radius:16px;padding:18px;border-bottom:6px solid var(--o);animation:up .7s .4s both;transition:transform .2s}.cards div:hover{transform:translateY(-8px)}
+#app{display:flex;height:100%}aside{width:240px;background:#0b0b0b;color:#fff;padding:14px;overflow:auto;flex:none}
+aside h2{display:flex;gap:10px;align-items:center;margin:0 0 14px}aside button{display:block;width:100%;text-align:left;margin-top:6px;background:#1c1c1c;color:#fff;border-color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside button.on{background:var(--o);color:#000}main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+#chat{flex:1;overflow:auto;padding:20px}.col{max-width:760px;margin:0 auto}
+.m{margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere;animation:up .3s both}.user{background:#fff0e3;padding:10px 16px;border-radius:20px;width:fit-content;max-width:85%;margin-left:auto}
+.m img{display:block;max-width:160px;border-radius:12px}.tag{display:block;font-size:13px;white-space:normal;color:#666}.tag a{margin-right:8px;color:#b34a00}
+.dots{animation:pulse 1s infinite alternate;color:var(--o)}
+#empty{text-align:center;margin-top:16vh;animation:up .5s both}#empty .logo{width:70px}
+footer{padding:8px 14px 12px}.box{position:relative;max-width:760px;margin:0 auto;border:1px solid #ccc;border-radius:28px;padding:8px;box-shadow:0 4px 20px #0001}
+.row{display:flex;gap:6px;align-items:flex-end}textarea{flex:1;min-width:0;border:0;outline:0;resize:none;font:inherit;padding:8px;background:#fff;color:#111}
+.ic{width:40px;height:40px;padding:0;border-radius:50%;flex:none;font-size:20px;line-height:1}#send{background:var(--o);border:0}
+#menu{position:absolute;bottom:64px;left:50px;background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px;box-shadow:0 8px 30px #0002;display:grid;gap:8px;animation:up .2s both}
+#att{display:flex;gap:8px;padding:0 8px}#att img{height:56px;border-radius:8px}
+small{display:block;text-align:center;color:#666;margin-top:6px}
+.over{position:fixed;inset:0;background:#000e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;z-index:5}
+#orb{width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff,#ff6a00 55%,#8a3900);animation:pulse 1.4s ease-in-out infinite alternate}
+#nm{font:inherit;padding:12px 18px;border-radius:30px;border:3px solid var(--o);text-align:center}.sec{max-width:860px;margin:50px auto;animation:up .7s .5s both}.sec h2{color:#ff6a00}details{background:#161616;border-radius:12px;padding:12px 16px;margin:8px 0;text-align:left}summary{cursor:pointer;font-weight:700}#brand:hover{color:var(--o)}#land .cards div,#land details{animation:none}#land .rv{opacity:0;transform:perspective(900px) rotateX(35deg) translateY(60px);transition:opacity .7s,transform .7s}#land .rv.in{opacity:1;transform:none}#land .rv.in:hover{transform:translateY(-8px) scale(1.03)}.tour{height:420vh}.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1000px}.stage h2{color:#ff6a00}.ring{position:relative;width:220px;height:260px;margin-top:30px;transform-style:preserve-3d}.ring div{position:absolute;inset:0;border-radius:22px;padding:24px 18px;background:#fff;color:#111;border-bottom:8px solid #ff6a00;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;font-size:17px}.ring b{font-size:24px;color:#c24f00}#bar{position:sticky;top:0;height:5px;background:#ff6a00;transform-origin:left;transform:scaleX(0);z-index:3}.code{background:#f6f6f6;color:#111}.code pre{overflow:auto;max-height:320px;font-size:13px}#cv{max-width:100%;max-height:55vh;background:#fff}.over .row{flex-wrap:wrap;justify-content:center}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}@keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}@keyframes pulse{from{transform:scale(.92);opacity:.7}to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:700px){#app{flex-direction:column}aside{width:100%;max-height:130px}}
+</style><style>
+#land,aside,.over{background:#fffaf5!important;color:#222!important}#land p{color:#555}
+.story>div,details{background:#fff!important;color:#222!important;border-color:#ffd9bd!important;box-shadow:0 10px 30px #ff6a0018}
+aside{border-right:1px solid #ffe0c7}aside button:not(.on){background:#fff!important;color:#222!important;border-color:#ffd9bd!important}
+.acts{display:flex;gap:4px;align-items:center;white-space:normal;font-size:12px;color:#777;margin-top:4px}
+.acts button,#dict{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;padding:5px;color:#666}.acts button:hover,.acts .sel,#dict.sel{color:#ff6a00;background:#fff0e3}
+.acts svg,#dict svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<section id="land"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff6a00"/><path d="M32 22c10 0 18 5 18 11 0 11-10 19-18 22-8-3-18-11-18-22 0-6 8-11 18-11z" fill="#fff"/><path d="M14 31c2-10 11-13 18-13s16 3 18 13c-6-5-30-5-36 0zM32 19c0-7 5-11 12-11-1 7-5 11-12 11z" fill="#fff"/></svg><h1>Meet Hazel</h1><p><b>Hazel by Batash · Powered by Batash AI</b></p><p>Your friendly AI helper. Ask, write, learn, talk and edit pictures in one place.</p><button class="big" id="launch">Launch Hazel</button> <button class="big" id="inst">⬇ Install Hazel app</button> <button class="big" onclick="document.getElementById('nbox').hidden=false">Sign up / Log in</button><p id="how" role="status" style="margin-top:14px"></p>
+<div class="cards"><div><b>Chat</b><br>Get help with study, writing and code.</div><div><b>Talk</b><br>Speak and hear Hazel answer.</div><div><b>Pictures</b><br>Add an image, edit it and ask about it.</div></div><div class="sec"><h2>What Hazel can do</h2><div class="cards"><div><b>Study help</b><br>Hard topics explained in simple words.</div><div><b>Writing</b><br>Emails, letters, stories and posts.</div><div><b>Coding</b><br>Write code and find mistakes.</div><div><b>Quick math</b><br>Sums, tables and unit changes in a moment.</div><div><b>Web search</b><br>Turn it on for fresh information.</div><div><b>Ten voices</b><br>Pick the voice you like.</div></div></div><div class="sec"><h2>How it works</h2><div class="cards"><div><b>1. Launch</b><br>Open Hazel and tell it your name.</div><div><b>2. Ask</b><br>Type, talk or add a picture.</div><div><b>3. Get answers</b><br>Read them or hear them aloud.</div></div></div><div class="sec"><h2>Build with Hazel</h2><div class="cards"><div><b>Websites</b><br>Describe your idea, then preview the page in the chat.</div><div><b>Games</b><br>Ask for a snake, quiz or memory game and play it.</div><div><b>Apps and tools</b><br>Calculators, to-do lists, timers and more.</div></div></div><div class="sec"><h2>Facts about AI</h2><div class="cards"><div><b>1950</b><br>Alan Turing asked whether machines can think, and proposed a test.</div><div><b>1956</b><br>A workshop at Dartmouth made the name “artificial intelligence” known.</div><div><b>1966</b><br>ELIZA, an early chat program, was described by Joseph Weizenbaum.</div><div><b>1997</b><br>The Deep Blue computer beat chess champion Garry Kasparov in a match.</div></div></div><div class="sec more"><h2>What is Hazel?</h2><p>An AI helper by Batash for questions, writing, study and code. It runs in your web browser.</p></div><div class="sec more"><h2>Your chats</h2><p>Chats get names from their topic. You can branch a chat to try a new direction.</p></div><div class="sec more"><h2>Chat history</h2><p>History is saved in this browser only. Clearing browser data removes it.</p></div><div class="sec more"><h2>Accounts (coming soon)</h2><p>Sign in with Google, Apple or GitHub is not available yet. Today you start with your name.</p></div><div class="sec more"><h2>Fair use</h2><p>There is a daily message limit. When it ends, Hazel shows when you can try again.</p></div><div class="sec more"><h2>Phone and computer</h2><p>Open Hazel on a laptop, tablet or phone. Chats do not sync between devices yet.</p></div><div class="sec more"><h2>Install</h2><p>Use your browser menu and choose Install app or Add to Home screen.</p></div><div class="sec more"><h2>Integrations (coming soon)</h2><p>Links with email, calendar and other apps are not available yet.</p></div><div class="sec more"><h2>Who is Hazel for?</h2><p>Students, workers, shop owners and anyone who wants quick help.</p></div><div class="sec more"><h2>Things you can ask</h2><p>“Explain fractions.” “Write a leave email.” “Make a quiz game.” “What is the capital of Japan?”</p></div><div class="sec more"><h2>Get better answers</h2><p>Say what you want, who it is for, and how long it should be. Add an example if you have one.</p></div><div class="sec more"><h2>Why some answers are instant</h2><p>Common facts and math are answered inside the app, without waiting for AI.</p></div><div class="sec more"><h2>For students</h2><p>Ask for steps, a short summary or practice questions. Check answers with your book.</p></div><div class="sec more"><h2>For work</h2><p>Draft emails, plans and lists. Read them before you send them.</p></div><div class="sec"><h2>Privacy</h2><p>To answer you, your messages and images are processed by third-party AI services. Some free services may use them to improve their products. Do not share private details.</p></div><div class="sec"><h2>Your safety</h2><div class="cards"><div><b>Think first</b><br>Do not share passwords or bank details in any chat.</div><div><b>Check facts</b><br>AI can make mistakes. Check health, money and legal answers.</div></div></div><div class="sec"><h2>Questions</h2><details><summary>Who made Hazel?</summary>Hazel is made by Batash.</details><details><summary>Which languages can I use?</summary>You can write in English, Hindi, Hinglish and many more.</details><details><summary>Can Hazel be wrong?</summary>Yes. Please check important facts.</details><details><summary>How do I use voice?</summary>Tap the microphone beside the arrow and allow it.</details></div><div class="sec"><button class="big" onclick="location.hash='chat'">Launch Hazel</button><p>Built by Batash</p></div></section>
+<div id="app" hidden><aside><h2 id="brand" role="button" tabindex="0" title="Go to homepage" aria-label="Hazel homepage" style="cursor:pointer"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff6a00"/><path d="M32 22c10 0 18 5 18 11 0 11-10 19-18 22-8-3-18-11-18-22 0-6 8-11 18-11z" fill="#fff"/><path d="M14 31c2-10 11-13 18-13s16 3 18 13c-6-5-30-5-36 0zM32 19c0-7 5-11 12-11-1 7-5 11-12 11z" fill="#fff"/></svg> Hazel</h2><button id="new">＋ New chat</button><button id="who">👤 Your name</button><div id="list"></div></aside>
+<main><div id="chat"><div class="col" id="col"></div></div><footer><div class="box"><div id="att"></div>
+<div id="menu" hidden><label><input type="checkbox" id="think"> Think deeper</label><label><input type="checkbox" id="web"> Search web</label><label><input type="checkbox" id="speak"> Read aloud</label><label>Voice <select id="voice"></select></label></div>
+<div class="row"><button class="ic" id="plus" aria-label="Add image">＋</button><button class="ic" id="dot" aria-label="More options">⋮</button><textarea id="in" rows="1" placeholder="Message Hazel"></textarea><button class="ic" id="dict" aria-label="Type by voice" title="Type by voice"></button><button class="ic" id="mic" aria-label="Voice conversation">🎤</button><button class="ic" id="send" aria-label="Send">↑</button></div></div>
+<small>Hazel can make mistakes. Check important facts.<span id="left"></span></small><input type="file" id="file" accept="image/*" hidden></footer></main></div>
+<div class="over" id="edit" hidden><canvas id="cv"></canvas><div class="row"><button data-e="rot">Rotate</button><button data-e="flip">Flip</button><button data-e="bright">Brighter</button><button data-e="dark">Darker</button><button data-e="gray">Black and white</button><button data-e="warm">Warm</button><button data-e="crop">Square crop</button><button data-e="text">Add text</button><button data-e="reset">Reset</button></div><input id="cap" placeholder="Type text, then tap Add text"><div class="row"><button id="cancel">Cancel</button><button class="big" id="use">Use image</button></div></div>
+<div class="over" id="talk" hidden><button id="orb" aria-label="Tap to talk or send"></button><b id="state" aria-live="polite"></b><p id="said"></p><button id="mute" aria-pressed="false">Mute microphone</button><button id="end">End conversation</button></div>
+<div class="over" id="view" hidden><iframe id="frame" title="Preview" sandbox="allow-scripts" style="width:100%;flex:1;background:#fff;border:0;border-radius:12px"></iframe><button class="big" id="shut">Close preview</button></div>
+<div class="over" id="nbox" hidden><h2>Welcome to Hazel</h2><p>Enter your name to start. No password is needed. It is saved only in this browser.</p><button disabled style="opacity:.6">Continue with Google (coming soon)</button><button disabled style="opacity:.6">Continue with Apple (coming soon)</button><button disabled style="opacity:.6">Continue with GitHub (coming soon)</button><input id="nm" placeholder="Your name" aria-label="Your name" maxlength="40"><div class="row"><button id="skip">Skip</button><button class="big" id="ok">Start with my name</button></div></div>
+<script>
+(()=>{const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(b)});
+const sample=async(input,o={})=>{const messages=typeof input=="string"?[{role:"user",content:input}]:input;
+const res=await fetch("/api/chat",{method:"POST",signal:o.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({messages,deep:o.modelTier=="complex",web:!!o.webSearch,image:o.images?await b64(o.images[0]):null})});
+if(res.status==429&&o.modelTier!="quick"){const t=+res.headers.get("x-reset");const m=Math.max(1,Math.ceil((t-Date.now())/60000));const msg=t?"Too many messages. Please try again at "+new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" (in "+Math.floor(m/60)+" h "+m%60+" min).":"Too many messages. Please try again later.";o.onText&&o.onText({text:msg});return{text:msg}}
+if(!res.ok)throw{code:"error"};const left=res.headers.get("x-left");if(left!==null){const e=document.getElementById("left");if(e)e.textContent=" · "+left+" messages left today"+(+left<6?" (running low)":"")}const rd=res.body.getReader(),dec=new TextDecoder();let text="";
+for(;;){const{done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});o.onText&&o.onText({text})}return{text}};
+sample.limits=async()=>({images:true});
+let dictation=null;const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(R){let rec,partial,final,state;dictation={onPartial:f=>partial=f,onFinal:f=>final=f,onState:f=>state=f,
+start:async()=>{rec=new R();rec.continuous=true;rec.interimResults=true;rec.lang=navigator.language;rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];(x.isFinal?final:partial)({text:x[0].transcript})}};rec.onend=()=>state({state:"idle"});rec.start();state({state:"listening"})},stop:async()=>rec&&rec.stop()}}
+let prompt=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt=e});
+const desktop={install:{state:async()=>matchMedia("(display-mode: standalone)").matches?"installed":prompt?"available":"no",request:async()=>{await prompt.prompt();prompt=null}}};
+window.claude={use:async n=>({sample,dictation,desktop})[n]||null}})();
+</script>
+<script>
+
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let chats=[];try{chats=JSON.parse(localStorage.getItem("nova"))||[]}catch(e){}
+let cur=chats[0]||null,ctl=null,sample,ready=false;
+const loading=(window.claude?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s;ready=true}).catch(()=>{ready=true});
+const save=()=>{try{localStorage.setItem("nova",JSON.stringify(chats.slice(0,30)))}catch(e){}};
+let uname="",hello="";try{uname=localStorage.getItem("hz-name")||""}catch(e){}
+function greet(){const n=uname?", "+uname:"",h=new Date().getHours(),day=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+const L=[day+n+"! What shall we do?","Welcome back"+n+"!","Hello"+n+", nice to see you.","Hey"+n+"! Ready when you are.","Hi"+n+", what is on your mind?",day+n+". How can I help?","Great to have you here"+n+"!","Hi"+n+"! Ask me anything."];
+let last=-1;try{last=+localStorage.getItem("hz-g")}catch(e){}let i=Math.floor(Math.random()*L.length);if(i==last)i=(i+1)%L.length;try{localStorage.setItem("hz-g",i)}catch(e){}return L[i]}
+const LOGO='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff6a00"/><path d="M32 22c10 0 18 5 18 11 0 11-10 19-18 22-8-3-18-11-18-22 0-6 8-11 18-11z" fill="#fff"/><path d="M14 31c2-10 11-13 18-13s16 3 18 13c-6-5-30-5-36 0zM32 19c0-7 5-11 12-11-1 7-5 11-12 11z" fill="#fff"/></svg>';
+const Q={"hi|hello|hey":"Hello! How can I help you?","how are you":"I am working well. How are you?","who are you|what is your name":"I am Hazel, your assistant from Batash.","what can you do":"I can answer questions, solve math, write, translate, explain and help with code.","thank you|thanks":"You are welcome!","bye|goodbye":"Goodbye! Come back any time.",
+"what is ai|what is artificial intelligence":"AI means computer programs that do tasks that usually need human thinking.","capital of india":"New Delhi.","capital of bangladesh":"Dhaka.","capital of usa":"Washington, D.C.","capital of japan":"Tokyo.","capital of france":"Paris.","capital of china":"Beijing.","capital of uk":"London.","capital of pakistan":"Islamabad.","capital of nepal":"Kathmandu.",
+"largest ocean":"The Pacific Ocean.","largest country":"Russia, by area.","highest mountain":"Mount Everest, about 8,849 m above sea level.","largest planet":"Jupiter.","closest planet to the sun":"Mercury.","how many continents":"Seven in the most common model.","speed of light":"299,792,458 metres per second.","boiling point of water":"100 °C (212 °F) at normal air pressure.","what is water made of":"Hydrogen and oxygen (H2O).",
+"what is cpu":"The CPU is the main chip that runs a computer’s instructions.","what is ram":"RAM is fast, short-term memory for programs that are running.","what is html":"HTML is the language that gives web pages their structure.","what is python":"Python is a popular, easy to read programming language.","what is the internet":"A worldwide network of connected computers.","what is photosynthesis":"Plants use sunlight, water and carbon dioxide to make food and release oxygen."};
+const bank={};for(const k in Q)k.split("|").forEach(a=>bank[a]=Q[k]);
+function calc(s){let i=0;const t=s.replace(/\s/g,"");
+const num=()=>{if(t[i]=="-"){i++;return-num()}if(t[i]=="("){i++;const v=add();if(t[i++]!=")")throw 0;return v}const m=/^\d+(\.\d+)?/.exec(t.slice(i));if(!m)throw 0;i+=m[0].length;return+m[0]};
+const pow=()=>{const v=num();if(t[i]=="^"){i++;return v**pow()}return v};
+const mul=()=>{let v=pow();while("*/x×÷".includes(t[i]||" ")){const o=t[i++],b=pow();v="/÷".includes(o)?v/b:v*b}return v};
+const add=()=>{let v=mul();while(t[i]=="+"||t[i]=="-"){const o=t[i++],b=mul();v=o=="+"?v+b:v-b}return v};
+const v=add();if(i<t.length||!isFinite(v))throw 0;return v}
+const U={"km miles":x=>x*.621371,"miles km":x=>x*1.609344,"kg lbs":x=>x*2.204623,"lbs kg":x=>x*.453592,"c f":x=>x*9/5+32,"f c":x=>(x-32)*5/9,"m feet":x=>x*3.28084,"cm inches":x=>x/2.54,"inches cm":x=>x*2.54};
+const fmt=n=>String(+n.toPrecision(12));
+function instant(q){const z=q.toLowerCase().replace(/[?!. ]+$/,"").trim();
+if(/^(are you (claude|chatgpt|gpt)|(what|which) (ai )?model (are you|do you use)|what powers you)$/.test(z))return"I am Hazel, an AI assistant from Batash. I can’t share details about the AI model behind me.";
+if(uname&&/^(what is my name|who am i)$/.test(z))return"Your name is "+uname+".";
+if(/^(hi|hello|hey)$/.test(z))return greet();const s=q.toLowerCase().trim().replace(/[?!.]+$/,"");const k=s.replace(/^(what is the|what's the|what is|tell me the)\s+/,"");
+for(const c of[s,k,"what is "+k])if(Object.hasOwn(bank,c))return bank[c];
+if(/^(what )?(time is it|is the time|time)( now)?$/.test(s))return"It is "+new Date().toLocaleTimeString()+".";
+if(/^(what is )?(today'?s date|the date|date today|date)$/.test(s)||s=="what day is it")return new Date().toDateString();
+let n=/^(?:what is )?(?:the )?(square|cube|square root) of (\d+(?:\.\d+)?)$/.exec(s);
+if(n){const x=+n[2];return n[1]+" of "+x+" = "+fmt(n[1]=="square"?x*x:n[1]=="cube"?x**3:Math.sqrt(x))}
+let m=/^(?:convert )?(-?\d+(?:\.\d+)?)\s*(km|miles|kg|lbs|c|f|m|feet|cm|inches)\s+(?:to|in)\s+(km|miles|kg|lbs|c|f|m|feet|cm|inches)$/.exec(s);
+if(m&&U[m[2]+" "+m[3]])return m[1]+" "+m[2]+" = "+fmt(U[m[2]+" "+m[3]](+m[1]))+" "+m[3];
+m=/^(?:what is )?(\d+(?:\.\d+)?)\s*% of (\d+(?:\.\d+)?)$/.exec(s);if(m)return fmt(m[1]*m[2]/100);
+m=/^(?:table of (\d{1,6})|(\d{1,6}) table)$/.exec(s);if(m){const n=+(m[1]||m[2]);return Array.from({length:10},(_,i)=>n+" × "+(i+1)+" = "+n*(i+1)).join("\n")}
+const e=s.replace(/^(what is|calculate|solve)\s+/,"").replace(/=$/,"");
+if(/\d\s*[-+*\/^x×÷]/.test(e)){try{return e+" = "+fmt(calc(e))}catch(x){}}
+return null}
+
+function bubble(m){const d=el("div","m "+m.role);if(m.img){const i=el("img");i.src=m.img;i.alt="Your image";d.append(i)}const k=m.role=="assistant"&&/```(?:html)?\s*\n([\s\S]*?)(?:```|$)/.exec(m.content);
+d.append(el("span","",k?m.content.replace(k[0],"").trim()||"Your project is ready.":m.content));
+if(k){const row=el("span","tag"),v=el("button","","▶ Preview"),cp=el("button","","Copy code"),det=el("details");v.onclick=()=>{$("frame").srcdoc=k[1];$("view").hidden=false};cp.onclick=()=>navigator.clipboard.writeText(k[1]).then(()=>cp.textContent="Copied").catch(()=>{det.open=true});det.className="code";det.append(el("summary","","See code"),el("pre","",k[1]));row.append(v," ",cp);d.append(row,det)}
+if(m.role=="assistant"){const g=el("span","tag");if(m.note)g.append(m.note+" ");const b=el("button","","Copy");b.onclick=()=>navigator.clipboard.writeText(m.content).then(()=>b.textContent="Copied").catch(()=>{});g.append(b);(m.src||[]).forEach(s=>{if(/^https?:/.test(s.url)){const a=el("a","",s.title||s.url);a.href=s.url;a.target="_blank";a.rel="noopener";g.append(" ",a)}});d.append(g)}return d}
+function draw(){const c=$("col");c.replaceChildren();if(!cur||!cur.m.length){const e=el("div");e.id="empty";e.innerHTML=LOGO;e.append(el("h2","",hello||(hello=greet())));c.append(e)}else cur.m.forEach(m=>c.append(bubble(m)));
+$("list").replaceChildren(...chats.map(h=>{const b=el("button",h==cur?"on":"",h.t);b.onclick=()=>{if(!ctl){cur=h;draw()}};return b}));$("chat").scrollTop=1e9}
+let pic=null;
+async function send(){const typed=$("in").value.trim(),img=pic;if((!typed&&!img)||ctl)return "";const q=typed||"Describe this image.";$("in").value="";pic=null;$("att").replaceChildren();$("menu").hidden=true;
+if(!cur){cur={t:q.slice(0,40),m:[]};chats.unshift(cur)}const chat=cur;chat.m.push({role:"user",content:q,img:img&&img.thumb});
+const deep=$("think").checked,web=$("web").checked;let a={role:"assistant",content:!img&&!deep&&!web&&instant(q)};
+if(!a.content){ctl=new AbortController();$("send").textContent="■";draw();const d=el("div","m dots","● ● ●");$("col").append(d);$("chat").scrollTop=1e9;let got="";
+try{if(!ready)await loading;if(!sample)throw{code:"none"};
+const h=chat.m.slice(-7).map(m=>({role:m.role,content:m.content}));while(h[0].role!="user")h.shift();
+h[0].content="(Instructions: You are Hazel, an honest, friendly AI assistant made by Batash. Do not bring up which company or model powers you. If asked, say you cannot share details about the underlying technology. Never claim Batash made its own AI model, and never deny being any particular model. The user may write in Bangla, Banglish (Bangla in English letters), English, Hindi or Hinglish. Understand all of them and reply in the same language and script as the latest message. Plain text, no markdown symbols, except this: when asked to make a website, app or game, give one complete self-contained HTML file with inline CSS and JavaScript inside a ```html code block, with no external files, then one short line about it. Keep it compact so it fits in one reply. Start with the answer and be concise unless asked. Help fully with any safe task. Be warm, kind, understanding and professional, in natural short sentences."+(deep?" Reason carefully.":"")+(uname?" The user's name is "+JSON.stringify(uname)+"; use it naturally.":"")+" Today is "+new Date().toDateString()+".)\n\n"+h[0].content;
+const o={signal:ctl.signal,cache:false,modelTier:deep?"complex":"default",onText:({text})=>{got=text;d.className="m";d.textContent=text;$("chat").scrollTop=1e9}};
+if(web)o.webSearch=true;if(img){if(!(await sample.limits()).images)throw{code:"noimg"};o.images=[img.blob]}
+const r=await sample(h,o);a.content=r.text;a.src=r.sources;if(r.truncated)a.note="Cut short. Type “continue”."}
+catch(e){const c=e&&e.code,why=ctl.signal.aborted?"Stopped.":c=="rate_limited"?"Too many requests. Wait a little.":c=="not_granted"?"Permission was not given.":c=="noimg"?"Images cannot be read in this view.":c=="none"?"Smart answers are not available in this view.":"Something went wrong. Please try again.";a.content=got?got+"\n\n"+why:why}}
+chat.m.push(a);ctl=null;rename(chat);$("send").textContent="↑";save();draw();if($("speak").checked&&!talking)say(a.content);return a.content}
+const HI=/^(hi+|hii+|hello|hey|namaste|how are you|thanks|thank you|bye)( hazel)?[!?. ]*$/i;
+function localName(h){const m=h.m.find(x=>x.role=="user"&&!HI.test(x.content.trim()));return m?m.content.slice(0,34):"Greeting"}
+chats.forEach(h=>{if(!h.named)h.t=localName(h)});
+async function rename(h){if(h.named)return;h.t=localName(h);save();draw();if(h.t=="Greeting"||!sample)return;
+try{const q=h.m.slice(-4).map(m=>m.role+": "+m.content.slice(0,300)).join("\n");const t=(await sample("Write a chat title of 2 to 5 words for the topic below, in the same language. Reply with the title only.\n\n"+q,{modelTier:"quick",cache:false})).text.replace(/["*#\n]/g,"").trim();if(t){h.t=t.slice(0,40);h.named=true;save();if(!ctl)draw()}}catch(e){}}
+$("brand").onclick=()=>{endTalk();location.hash="home"};$("brand").onkeydown=e=>{if(e.key=="Enter")$("brand").click()};
+$("shut").onclick=()=>{$("view").hidden=true;$("frame").srcdoc=""};
+function show(){const c=location.hash=="#chat";$("land").hidden=c;$("app").hidden=!c;if(c){if(!ctl)cur=null;hello="";draw();if(!uname)ask()}}
+function ask(){$("nbox").hidden=false;$("nm").value=uname;$("nm").focus()}
+$("who").onclick=ask;$("skip").onclick=()=>$("nbox").hidden=true;
+$("ok").onclick=()=>{uname=$("nm").value.trim().slice(0,40);try{localStorage.setItem("hz-name",uname)}catch(e){}$("nbox").hidden=true;$("who").textContent="👤 "+(uname||"Your name");hello="";draw();if(uname&&location.hash!="#chat")location.hash="chat"};
+$("nm").onkeydown=e=>{if(e.key=="Enter")$("ok").click()};if(uname)$("who").textContent="👤 "+uname;
+addEventListener("hashchange",show);show();
+$("launch").onclick=()=>{location.hash="chat"};
+$("send").onclick=()=>ctl?ctl.abort():send();$("in").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+$("new").onclick=()=>{if(!ctl){cur=null;draw()}};$("dot").onclick=()=>$("menu").hidden=!$("menu").hidden;
+let desk=null;(window.claude?claude.use("desktop"):Promise.resolve(null)).then(d=>desk=d).catch(()=>{});
+$("inst").onclick=async()=>{const h=$("how");try{const i=desk&&desk.install,state=i&&await i.state();
+if(state=="available"){await i.request();h.textContent=(await i.state())=="installed"?"Hazel is installed.":"Install was not finished."}
+else if(state=="installed"){h.textContent="Hazel is already installed.";if(i.open)await i.open()}
+else h.textContent="Open your browser menu and choose Install app or Add to Home screen."}catch(e){h.textContent="Install did not work. Please try again."}};
+const NAMES=["Hazel","Amber","Willow","Daisy","Ivy","River","Rowan","Ash","Reed","Sage"],P=[[1,.95],[1.02,.93],[.99,.92],[1.04,.96],[1.01,.9],[.98,.95],[.97,.93],[1,.98],[.96,.91],[1.03,.94]];
+NAMES.forEach((n,i)=>$("voice").add(new Option(n,i)));const tts=window.speechSynthesis;if(tts)tts.getVoices();
+let turnId=0,wait;
+function hush(){turnId++;clearTimeout(wait);if(tts)tts.cancel()}
+function say(t,done){hush();if(!tts){done&&done();return}const id=turnId,i=+$("voice").value,l=/[\u0980-\u09FF]/.test(t)?"bn":/[\u0900-\u097F]/.test(t)?"hi":"en";
+const all=tts.getVoices().filter(x=>x.lang.startsWith(l)),good=all.filter(x=>/natural|neural|online|google/i.test(x.name)),v=good.length?good.sort((x,y)=>/natural|neural/i.test(y.name)-/natural|neural/i.test(x.name)):all;
+const clean=t.replace(/```[\s\S]*?(```|$)/g," I have put the code on your screen. ").replace(/https?:\/\/\S+/g,"a link").replace(/[*#_`~|>]|\p{Extended_Pictographic}/gu,"").slice(0,1500);
+const parts=(clean.match(/[^.!?।\n]+[.!?।]*/g)||[]).map(x=>x.trim()).filter(Boolean);let n=0;
+(function next(){if(id!=turnId)return;if(n>=parts.length){done&&done();return}const part=parts[n++],u=new SpeechSynthesisUtterance(part);
+if(v.length)u.voice=v[i%v.length];u.lang={bn:"bn-BD",hi:"hi-IN",en:"en-US"}[l];u.pitch=P[i][0];u.rate=P[i][1];u.volume=.95;
+u.rate*=n%2?1:.97;let over=false,guard;const fin=()=>{if(over||id!=turnId)return;over=true;clearTimeout(guard);wait=setTimeout(next,part.endsWith("?")?550:350)};const check=()=>{if(tts.paused)guard=setTimeout(check,2000);else fin()};u.onend=u.onerror=fin;guard=setTimeout(check,part.length*130+5000);tts.speak(u)})()}
+$("speak").onchange=()=>{if(!$("speak").checked)hush()};
+$("voice").onchange=()=>say("Hello"+(uname?", "+uname:"")+". I am "+NAMES[+$("voice").value]+". I am here to help you.");
+let typing=null,dic=null,talking=false,on=false,heard="",timer;const st=t=>$("state").textContent=t;
+(window.claude?claude.use("dictation"):Promise.resolve(null)).then(d=>{if(!d)return;dic=d;
+let part="",busy=false;
+const later=ms=>{clearTimeout(timer);timer=setTimeout(turn,ms)};
+d.onPartial(({text})=>{part=text;const all=(heard+" "+text).trim();if(typing!==null){$("in").value=(typing+" "+all).trim();return}$("said").textContent=all;if(talking&&all)later(2200)});
+d.onFinal(({text})=>{heard=(heard+" "+text).trim();part="";if(typing!==null){$("in").value=(typing+" "+heard).trim();return}$("said").textContent=heard;if(talking)later(1500)});
+d.onState(({state})=>{on=state=="listening";if(!on&&typing!==null){typing=null;$("dict").classList.remove("sel")}if(talking&&on)st("Listening… pause when you finish");else if(talking&&!on&&(heard||part))later(400)})}).catch(()=>{});
+async function listen(){if(!talking)return;heard="";part="";$("said").textContent="";try{await dic.start()}catch(e){st("Tap the orange circle to talk. Allow the microphone if asked.")}}
+async function turn(){clearTimeout(timer);if(!talking||busy)return;busy=true;try{try{await dic.stop()}catch(e){}await new Promise(r=>setTimeout(r,500));clearTimeout(timer);
+const q=(heard+" "+part).trim();heard="";part="";if(!q){st("I did not hear you. Tap the orange circle.");return}if(ctl){st("Please wait, then tap the circle.");return}
+$("in").value=q;st("Thinking…");const t=await send();if(!talking)return;st("Speaking…");$("said").textContent=t;say(t,()=>{busy=false;listen()})}finally{busy=false}}
+function endTalk(){talking=false;clearTimeout(timer);hush();if(dic&&on)dic.stop();$("talk").hidden=true}
+$("mic").onclick=()=>{$("talk").hidden=false;$("said").textContent="";if(!dic){st("Voice is not available here. Try Chrome or Edge.");return}talking=true;st("Starting…");listen()};
+$("orb").onclick=()=>{if(!talking)return;if(on)turn();else{hush();listen()}};$("end").onclick=endTalk;
+const cv=$("cv"),x=cv.getContext("2d");let orig;
+function paint(src,w,h,f,fn){const t=document.createElement("canvas");t.width=w;t.height=h;const c=t.getContext("2d");c.filter=f||"none";fn?fn(c):c.drawImage(src,0,0,w,h);cv.width=w;cv.height=h;x.drawImage(t,0,0)}
+$("plus").onclick=()=>$("file").click();
+$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;try{orig=await createImageBitmap(f)}catch(e){alertBox("This image could not be opened.");return}$("file").value="";reset();$("edit").hidden=false};
+function alertBox(t){$("att").textContent=t}
+function reset(){const k=Math.min(1,1200/Math.max(orig.width,orig.height));paint(orig,Math.round(orig.width*k),Math.round(orig.height*k))}
+document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const e=b.dataset.e,w=cv.width,h=cv.height,m=Math.min(w,h);
+if(e=="reset")reset();else if(e=="rot")paint(0,h,w,"",c=>{c.translate(h,0);c.rotate(Math.PI/2);c.drawImage(cv,0,0)});
+else if(e=="flip")paint(0,w,h,"",c=>{c.translate(w,0);c.scale(-1,1);c.drawImage(cv,0,0)});
+else if(e=="crop")paint(0,m,m,"",c=>c.drawImage(cv,(m-w)/2,(m-h)/2));
+else if(e=="text"){x.font="bold "+Math.round(w/14)+"px sans-serif";x.textAlign="center";x.lineWidth=w/120;x.strokeStyle="#000";x.fillStyle="#fff";x.strokeText($("cap").value,w/2,h-w/20,w);x.fillText($("cap").value,w/2,h-w/20,w)}
+else paint(cv,w,h,{bright:"brightness(1.15)",dark:"brightness(.85)",gray:"grayscale(1)",warm:"sepia(.35) saturate(1.3)"}[e])});
+$("cancel").onclick=()=>$("edit").hidden=true;
+$("use").onclick=()=>cv.toBlob(blob=>{const t=document.createElement("canvas"),k=160/Math.max(cv.width,cv.height);t.width=cv.width*k;t.height=cv.height*k;t.getContext("2d").drawImage(cv,0,0,t.width,t.height);pic={blob,thumb:t.toDataURL("image/jpeg",.8)};const i=el("img");i.src=pic.thumb;i.alt="Attached image";const r=el("button","","Remove");r.onclick=()=>{pic=null;$("att").replaceChildren()};$("att").replaceChildren(i,r);$("edit").hidden=true},"image/jpeg",.9);
+draw();
+const land=$("land"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!still){const bar=el("div");bar.id="bar";land.prepend(bar);
+const tour=el("div","tour"),stage=el("div","stage"),ring=el("div","ring");
+[["Chat","Ask anything and get clear answers."],["Talk","Speak with Hazel and hear replies."],["Create","Make small websites and games, then preview them."],["See","Add a picture, edit it and ask about it."],["Search","Turn on web search for fresh facts."],["Think","Use Think deeper for hard problems."]].forEach(([a,b],i)=>{const c=el("div");c.append(el("b","",a),el("p","",b));c.lastChild.style.color="#333";c.style.transform="rotateY("+i*60+"deg) translateZ(230px)";ring.append(c)});
+stage.append(el("h2","","Scroll to explore Hazel"),ring);tour.append(stage);land.querySelector(".sec").before(tour);
+const spin=()=>{const p=Math.max(0,Math.min(1,(land.scrollTop-tour.offsetTop)/(tour.offsetHeight-innerHeight)));ring.style.transform="translateZ(-230px) rotateY("+(-300*p)+"deg)";bar.style.transform="scaleX("+land.scrollTop/(land.scrollHeight-land.clientHeight||1)+")"};
+land.addEventListener("scroll",spin,{passive:true});spin();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{root:land,threshold:.15});
+land.querySelectorAll(".cards div,details").forEach(n=>{n.classList.add("rv");io.observe(n)})}
+</script><script>
+(()=>{const I={copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',up:'<path d="M7 11v9H4v-9zM7 11l4-8c3 0 3 3 2 6h6l-2 11H7"/>',down:'<path d="M7 13V4H4v9zM7 13l4 8c3 0 3-3 2-6h6L17 4H7"/>',speak:'<path d="M4 9h4l5-4v14l-5-4H4zM17 9a5 5 0 0 1 0 6"/>',stop:'<rect x="6" y="6" width="12" height="12"/>',share:'<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>',retry:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>',branch:'<path d="M6 4v16M6 14c8 0 12-3 12-10"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
+const svg=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';
+const btn=(n,label,f)=>{const b=el("button");b.innerHTML=svg(n);b.title=label;b.setAttribute("aria-label",label);b.onclick=()=>f(b);return b};
+chats.forEach(c=>c.m.forEach(m=>{if(m.ts===undefined)m.ts=0}));
+const stamp=()=>chats.forEach(c=>c.m.forEach(m=>{if(m.ts===undefined)m.ts=Date.now()}));
+const oldSave=save;save=()=>{stamp();oldSave()};
+const time=t=>{const d=new Date(t),n=new Date(),y=new Date(n-864e5),h=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});return d.toDateString()==n.toDateString()?h:d.toDateString()==y.toDateString()?"Yesterday, "+h:d.toLocaleDateString()+", "+h};
+function branch(i){cur={t:"Branch: "+cur.t,named:true,m:cur.m.slice(0,i+1).map(x=>({...x}))};chats.unshift(cur);save();draw()}
+const base=bubble;bubble=m=>{stamp();const d=base(m),row=el("span","acts");
+if(m.role=="assistant"){d.querySelectorAll(":scope>.tag>button").forEach(b=>{if(b.textContent=="Copy")b.remove()});
+const vote=v=>b=>{m.vote=m.vote==v?0:v;save();draw()};
+const up=btn("up","Good answer",vote(1)),down=btn("down","Bad answer",vote(-1));if(m.vote==1)up.className="sel";if(m.vote==-1)down.className="sel";
+const stop=btn("stop","Stop reading",()=>{hush();speechSynthesis.resume();draw()});stop.hidden=true;let state=0;
+const read=btn("speak","Read aloud",b=>{if(!state){speechSynthesis.resume();say(m.content,()=>{state=0;stop.hidden=true;b.className=""});state=1;b.title="Pause";b.className="sel";stop.hidden=false}else if(state==1){speechSynthesis.pause();state=2;b.title="Resume";b.className=""}else{speechSynthesis.resume();state=1;b.title="Pause";b.className="sel"}});
+row.append(btn("copy","Copy response",b=>navigator.clipboard.writeText(m.content).then(()=>{b.textContent="Copied";setTimeout(()=>b.innerHTML=svg("copy"),1500)})),up,down,read,stop,
+btn("share","Share",()=>navigator.share?navigator.share({text:m.content}).catch(()=>{}):navigator.clipboard.writeText(m.content).then(()=>alert("Copied. Paste it to share."))),
+btn("retry","Retry",()=>{if(ctl)return;const i=cur.m.indexOf(m);if(i<cur.m.length-1)branch(i);cur.m.pop();const q=cur.m.pop();$("in").value=q.content;send()}),
+btn("branch","Branch in new chat",()=>{if(!ctl)branch(cur.m.indexOf(m))}))}
+if(m.ts)row.append(el("span","",time(m.ts)));d.append(row);return d};
+const mic=$("dict");mic.innerHTML=svg("mic");$("mic").textContent="◉";$("mic").title="Voice conversation";
+draw()})();
+</script><script>
+(()=>{let muted=false;const b=$("mute"),base=listen;listen=async()=>{if(!muted)await base()};
+const set=v=>{muted=v;b.textContent=v?"Unmute microphone":"Mute microphone";b.setAttribute("aria-pressed",v)};
+b.onclick=()=>{set(!muted);if(muted){clearTimeout(timer);heard="";if(dic)dic.stop();st("Microphone muted")}else{st("Starting…");listen()}};
+$("orb").addEventListener("click",()=>{if(muted){set(false);listen()}});$("end").addEventListener("click",()=>set(false));
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&window.IntersectionObserver){const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:"perspective(900px) rotateX(35deg) translateY(60px)"},{opacity:1,transform:"none"}],{duration:700,easing:"ease-out"});o.unobserve(e.target)}}),{threshold:.3});document.querySelectorAll(".more").forEach(x=>{x.style.animation="none";o.observe(x)})}})();
+</script><script>
+(()=>{const m=$("dict");
+m.onclick=async()=>{if(!dic){$("att").textContent="Voice typing is not available here. Try Chrome or Edge.";return}try{if(typing!==null){await dic.stop()}else{typing=$("in").value;heard="";m.classList.add("sel");await dic.start()}}catch(e){typing=null;m.classList.remove("sel");$("att").textContent="Please allow the microphone."}};
+$("mic").addEventListener("click",()=>{typing=null;if(window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(""))},true);
+const menu=el("div");menu.id="pm";menu.hidden=true;menu.style.cssText="position:absolute;bottom:64px;left:8px;background:#fff;border:1px solid #ffd9bd;border-radius:14px;padding:8px;display:grid;gap:6px;box-shadow:0 8px 30px #0002";
+const cam=el("input"),doc=el("input");cam.type=doc.type="file";cam.accept="image/*";cam.setAttribute("capture","environment");doc.accept=".txt,.md,.csv,.json,.html,.css,.js,.py,.java,.c,.cpp";
+const item=(t,f)=>{const b=el("button","",t);b.onclick=()=>{menu.hidden=true;f()};menu.append(b)};
+const edit=async src=>{try{orig=await createImageBitmap(src);reset();$("edit").hidden=false}catch(e){$("att").textContent="This image could not be opened."}};
+async function camera(){let s;try{s=await navigator.mediaDevices.getUserMedia({video:true})}catch(e){cam.click();return}
+const o=el("div","over"),v=el("video"),shot=el("button","big","Take photo"),x=el("button","","Cancel");v.autoplay=v.playsInline=v.muted=true;v.style.cssText="max-width:100%;max-height:60vh";v.srcObject=s;o.append(v,shot,x);document.body.append(o);
+const close=()=>{s.getTracks().forEach(t=>t.stop());o.remove()};x.onclick=close;shot.onclick=async()=>{if(!v.videoWidth)return;await edit(v);close()}}
+item("📷 Camera",camera);item("🖼️ Upload image",()=>$("file").click());item("📄 Add files",()=>doc.click());
+document.querySelector(".box").append(menu);$("plus").onclick=()=>{$("menu").hidden=true;menu.hidden=!menu.hidden};
+cam.onchange=()=>{if(cam.files[0])edit(cam.files[0]);cam.value=""};
+let file=null;doc.onchange=async()=>{const f=doc.files[0];doc.value="";if(!f)return;if(!/\.(txt|md|csv|json|html|css|js|py|java|c|cpp)$/i.test(f.name)){$("att").textContent="Only text and code files work now.";return}
+file={name:f.name,text:(await f.text()).slice(0,12000)};const r=el("button","","Remove");r.onclick=()=>{file=null;$("att").replaceChildren()};$("att").replaceChildren(el("span","","📄 "+f.name),r)};
+const base=send;send=()=>{if(file&&!ctl){$("in").value=($("in").value.trim()||"Please read this file.")+"\n\n[File: "+file.name+"]\n"+file.text;file=null;$("att").replaceChildren()}return base()};
+})();
+</script><script>
+(()=>{const caps="Afghanistan:Kabul,Albania:Tirana,Algeria:Algiers,Argentina:Buenos Aires,Armenia:Yerevan,Australia:Canberra,Austria:Vienna,Azerbaijan:Baku,Bahrain:Manama,Bangladesh:Dhaka,Belarus:Minsk,Belgium:Brussels,Bhutan:Thimphu,Bosnia and Herzegovina:Sarajevo,Botswana:Gaborone,Brazil:Brasília,Brunei:Bandar Seri Begawan,Bulgaria:Sofia,Cambodia:Phnom Penh,Cameroon:Yaoundé,Canada:Ottawa,Chad:N’Djamena,Chile:Santiago,China:Beijing,Colombia:Bogotá,Costa Rica:San José,Croatia:Zagreb,Cuba:Havana,Cyprus:Nicosia,Czechia:Prague,Denmark:Copenhagen,Ecuador:Quito,Egypt:Cairo,Estonia:Tallinn,Ethiopia:Addis Ababa,Fiji:Suva,Finland:Helsinki,France:Paris,Georgia:Tbilisi,Germany:Berlin,Ghana:Accra,Greece:Athens,Guatemala:Guatemala City,Hungary:Budapest,Iceland:Reykjavík,India:New Delhi,Iran:Tehran,Iraq:Baghdad,Ireland:Dublin,Italy:Rome,Jamaica:Kingston,Japan:Tokyo,Jordan:Amman,Kazakhstan:Astana,Kenya:Nairobi,Kuwait:Kuwait City,Kyrgyzstan:Bishkek,Laos:Vientiane,Latvia:Riga,Lebanon:Beirut,Libya:Tripoli,Lithuania:Vilnius,Madagascar:Antananarivo,Malaysia:Kuala Lumpur,Maldives:Malé,Mali:Bamako,Malta:Valletta,Mexico:Mexico City,Mongolia:Ulaanbaatar,Morocco:Rabat,Mozambique:Maputo,Myanmar:Naypyidaw,Namibia:Windhoek,Nepal:Kathmandu,Netherlands:Amsterdam,New Zealand:Wellington,Nigeria:Abuja,North Korea:Pyongyang,Norway:Oslo,Oman:Muscat,Pakistan:Islamabad,Panama:Panama City,Paraguay:Asunción,Peru:Lima,Philippines:Manila,Poland:Warsaw,Portugal:Lisbon,Qatar:Doha,Romania:Bucharest,Russia:Moscow,Rwanda:Kigali,Saudi Arabia:Riyadh,Senegal:Dakar,Serbia:Belgrade,Singapore:Singapore,Slovakia:Bratislava,Slovenia:Ljubljana,Somalia:Mogadishu,South Korea:Seoul,Spain:Madrid,Sudan:Khartoum,Sweden:Stockholm,Switzerland:Bern,Syria:Damascus,Tajikistan:Dushanbe,Thailand:Bangkok,Tunisia:Tunis,Turkey:Ankara,Turkmenistan:Ashgabat,Uganda:Kampala,Ukraine:Kyiv,United Arab Emirates:Abu Dhabi,United Kingdom:London,United States:Washington, D.C.,Uruguay:Montevideo,Uzbekistan:Tashkent,Venezuela:Caracas,Vietnam:Hanoi,Yemen:Sanaa,Zambia:Lusaka,Zimbabwe:Harare".replace(", D.C."," D.C.").split(",").map(x=>x.split(":"));
+const els="Hydrogen H,Helium He,Lithium Li,Beryllium Be,Boron B,Carbon C,Nitrogen N,Oxygen O,Fluorine F,Neon Ne,Sodium Na,Magnesium Mg,Aluminium Al,Silicon Si,Phosphorus P,Sulfur S,Chlorine Cl,Argon Ar,Potassium K,Calcium Ca,Scandium Sc,Titanium Ti,Vanadium V,Chromium Cr,Manganese Mn,Iron Fe,Cobalt Co,Nickel Ni,Copper Cu,Zinc Zn,Gallium Ga,Germanium Ge,Arsenic As,Selenium Se,Bromine Br,Krypton Kr,Rubidium Rb,Strontium Sr,Yttrium Y,Zirconium Zr,Niobium Nb,Molybdenum Mo,Technetium Tc,Ruthenium Ru,Rhodium Rh,Palladium Pd,Silver Ag,Cadmium Cd,Indium In,Tin Sn,Antimony Sb,Tellurium Te,Iodine I,Xenon Xe".split(",").map(x=>x.split(" "));
+const F={},add=(q,a)=>F[q.toLowerCase()]=a;
+caps.forEach(([c,k])=>{const a="The capital of "+c+" is "+k+".";["capital of "+c,"what is the capital of "+c,c+" capital",c+" ki rajdhani kya hai"].forEach(q=>add(q,a))});
+els.forEach(([n,y],i)=>{add("symbol of "+n,"The symbol of "+n+" is "+y+".");add("what is the symbol of "+n,"The symbol of "+n+" is "+y+".");add("atomic number of "+n,n+" has atomic number "+(i+1)+".");add("what is the atomic number of "+n,n+" has atomic number "+(i+1)+".");add("element "+(i+1),"Element "+(i+1)+" is "+n+" ("+y+").")});
+[["days in a week","7."],["months in a year","12."],["days in a year","365, or 366 in a leap year."],["hours in a day","24."],["seconds in an hour","3,600."],["sides of a hexagon","6."],["bones in the human body","An adult has 206."],["colours of the rainbow","Red, orange, yellow, green, blue, indigo and violet."],["largest animal","The blue whale."],["fastest land animal","The cheetah."]].forEach(([q,a])=>{add(q,a);add("how many "+q,a);add("what are the "+q,a);add("what is the "+q,a)});
+const clean=q=>q.toLowerCase().replace(/[?!.]+$/,"").replace(/\s+/g," ").trim();
+const base=instant;instant=q=>base(q)||F[clean(q)]||null})();
+</script>
+<script>
+(()=>{let faith="";try{faith=localStorage.getItem("hz-faith")||""}catch(e){}
+const s=el("select");s.id="faith";s.setAttribute("aria-label","Religion, optional");
+[["","Religion (optional) / Prefer not to say"],["m","Muslim"],["h","Hindu"],["b","Buddhist"]].forEach(([v,t])=>s.add(new Option(t,v)));s.value=faith;s.style.maxWidth="320px";
+$("nm").after(s,el("small","","Used only for your greeting. Saved in this browser."));
+const ok=$("ok").onclick;$("ok").onclick=()=>{faith=s.value;try{localStorage.setItem("hz-faith",faith)}catch(e){}ok()};
+const base=greet;greet=()=>{const w={m:"Assalamu alaikum",h:"Namaste",b:"Namo Buddhaya"}[faith];if(!w)return base();
+const t=["How can I help you today?","Nice to see you.","What shall we do?"];return w+(uname?", "+uname:"")+"! "+t[Math.floor(Math.random()*t.length)]};
+hello="";draw()})();
+</script>
+</body></html>
